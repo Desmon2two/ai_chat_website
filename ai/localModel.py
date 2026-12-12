@@ -16,6 +16,8 @@ values = bytes(
 req = request.Request(url, headers=headers)
 try:
     with request.urlopen(req, values) as response:
-        print(response.read().response)
+
+        respObject = json.loads(str(response.read(), "utf-8"))
+        print(respObject["response"])
 except error.URLError as e:
     print(e.code, e.reason, "\n", e.read())
