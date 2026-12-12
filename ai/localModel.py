@@ -16,6 +16,6 @@ values = bytes(
 req = request.Request(url, headers=headers)
 try:
     with request.urlopen(req, values) as response:
-        print(response.read())
+        print(response.read().response)
 except error.URLError as e:
     print(e.code, e.reason, "\n", e.read())
