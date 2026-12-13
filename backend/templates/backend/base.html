@@ -7,12 +7,20 @@
 </head>
 <body>
 	<div class="chat-window">
-		<div class="chat-window__input">
+		<div class="chat-window__content">
 			{% block content %}
+			{% for message, request in content %}
+				<p class="content__user-msg">{{ request }}</p><br>
+				<p class="content__model-msg">{{ message }}</p><br>
+			{% endfor %}
 			{% endblock %}
 		</div>
 		<div class="chat-window__input">
 			{% block input %}
+			<form class="input__form">
+				<input type="text" placeholder="What can i help you with today?"></input>
+				<input type="submit">Send</input>
+			</form>
 			{% endblock %}
 		</div>
 	</div>
