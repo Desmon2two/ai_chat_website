@@ -14,12 +14,14 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
-from backend import views
 from django.contrib import admin
 from django.urls import path
+
+from backend import views
 
 # Maybe try to go down the rabbithole and test the system under a lot of stress? Find a way to test for that.
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("/", views.index, name="backend"),
+    path("", views.index, name="index"),
+    path("<uuid:chat_id>", views.chat, name="chat"),
 ]

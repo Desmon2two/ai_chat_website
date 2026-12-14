@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+	{% for user_msg, model_msg in content %}
+		<p class="content__user-msg">{{ user_msg }}</p><br>
+		<p class="content__model-msg">{{ model_msg }}</p><br>
+	{% endfor %}
+{% endblock %}
+{% block input %}
+	<form class="input__form">
+		<input type="text" placeholder="Your message here"></input>
+		<input type="submit">Send</input>
+	</form>
+{% endblock %}
