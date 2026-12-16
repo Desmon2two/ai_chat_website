@@ -1,0 +1,11 @@
+body {
+	border: 1px solid black;
+	color: green;
+},
+.chat-window {
+ border: 1px solid black;
+}
+.chat-window__content {
+	color: blue;
+}
+
