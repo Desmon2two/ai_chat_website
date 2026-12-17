@@ -1,11 +1,33 @@
+* {
+	box-sizing: border-box;	
+}
+html {
+	height: 100%;
+	width: 100%;
+}
 body {
-	border: 1px solid black;
-	color: green;
-},
+	height: 100%;
+	width: 100%;
+}
 .chat-window {
- border: 1px solid black;
+	display: flex;
+	height: 90%;
+	flex-direction: column;
+	border: solid;
+	color: dodgerblue;
 }
 .chat-window__content {
-	color: blue;
+	height: 85%;
+	min-height: 60%;
 }
-
+.chat-window__form {
+	display: flex;
+	min-height: 15%;
+	max-height: 40%;
+	width: 100;
+}
+.form__text-input {
+	flex-grow: 1;
+	width: 100%;
+	overflow-block: scroll;
+}
