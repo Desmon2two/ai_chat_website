@@ -2,7 +2,7 @@ import json
 from urllib import error, request
 
 
-def askModel(prompt: str):
+def askModel(prompt: str) -> str:
     url = "http://localhost:11434/api/generate"
     headers = {"Content-Type": "application/json"}
     values = bytes(

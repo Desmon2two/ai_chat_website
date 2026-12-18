@@ -13,9 +13,10 @@
 			{% block content %}
 			{% endblock %}
 		</div>
-		<form class="chat-window__form">
-			<input class="form__text-input" type="text" placeholder="What can i help you with today?" required minlength="1"></input>
-			<input class="form__submit" type="submit" value="Ask"></input>
+		<form action="/ask/" method="POST" class="chat-window__form">
+			{% csrf_token %}
+			<input name="prompt" type="text" class="form__text-input" placeholder="What can i help you with today?" required maxlength="2000" minlength="1"></input>
+			<button class="form__submit" type="submit">Ask</button>
 		</form>
 	</div>
 </body>
