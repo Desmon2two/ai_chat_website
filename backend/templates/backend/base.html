@@ -1,23 +1,28 @@
 {% load static %}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="{% static 'backend/style.css' %}">
-  <title>Page Title</title>
-</head>
-<body>
-	<div class="chat-window">
-		<div class="chat-window__content">
-			{% block content %}
-			{% endblock %}
-		</div>
-		<form action="/ask/" method="POST" class="chat-window__form">
-			{% csrf_token %}
-			<input name="prompt" type="text" class="form__text-input" placeholder="What can i help you with today?" required maxlength="2000" minlength="1"></input>
-			<button class="form__submit" type="submit">Ask</button>
-		</form>
-	</div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static 'backend/style.css' %}" />
+    <title>Page Title</title>
+  </head>
+  <body>
+    <div class="chat-window">
+      <div class="chat-window__content">{% block content %} {% endblock %}</div>
+      <form action="/ask/" method="POST" class="chat-window__form">
+        {% csrf_token %}
+        <input
+          name="prompt"
+          type="text"
+          class="form__text-input"
+          placeholder="What can i help you with today?"
+          required
+          maxlength="2000"
+          minlength="1"
+        />
+        <button class="form__submit" type="submit">Ask</button>
+      </form>
+    </div>
+  </body>
 </html>
