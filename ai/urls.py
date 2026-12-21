@@ -22,6 +22,4 @@ from django.urls import path
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", views.index, name="index"),
-    path("ask/", views.ask, name="ask"),
-    path("<uuid:chat_id>/", views.chat, name="chat"),
 ]
